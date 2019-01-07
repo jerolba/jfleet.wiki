@@ -28,3 +28,17 @@ The supported annotations are:
 Some common annotations which are not supported are: [@GeneratedValue](https://github.com/eclipse/javax.persistence/blob/master/src/javax/persistence/GeneratedValue.java), [@OneToMany](https://github.com/eclipse/javax.persistence/blob/master/src/javax/persistence/OneToMany.java), [@ManyToMany](https://github.com/eclipse/javax.persistence/blob/master/src/javax/persistence/ManyToMany.java), [@JoinColumns]() and [@JoinTable](https://github.com/eclipse/javax.persistence/blob/master/src/javax/persistence/JoinTable.java).
 
 These annotations, and many configuration properties in _supported_ annotations, are ignored mainly because has no effect o meaning in the purpose and limitations of JFleet. If you find a relevant annotation or property which could be included create an issue.
+
+**JFleet does not manage the Primary Key (@Id) of your entities like other ORMs do and you are responsible of it.** You can read more information about the limitations of the @Id annotation in [this wiki page](https://github.com/jerolba/jfleet/wiki/@Id-management).
+
+When JFleet is configured to use JPA annotations you need to add the Javax Persistence API dependency, but it is not necessary to add the dependency to any JPA implementation, just to the API which defines the annotations. 
+
+If you don't have any JPA implementation as a dependency in your project, you must add the Javax Persistence API dependency:
+
+```xml
+<dependency>
+    <groupId>javax.persistence</groupId>
+    <artifactId>persistence-api</artifactId>
+    <version>1.0.2</version>
+</dependency>
+```
